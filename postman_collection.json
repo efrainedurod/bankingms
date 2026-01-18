@@ -12,24 +12,8 @@
           "name": "Create Cliente",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "http://localhost:8081/api/clientes",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8081",
-              "path": [
-                "api",
-                "clientes"
-              ]
-            },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8081/api/clientes",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nombre\": \"Jose Lema\",\n  \"genero\": \"M\",\n  \"edad\": 30,\n  \"identificacion\": \"1712345678\",\n  \"direccion\": \"Otavalo sn y principal\",\n  \"telefono\": \"098254785\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"
@@ -37,21 +21,36 @@
           }
         },
         {
+          "name": "Get Cliente by Id",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/clientes/1"
+          }
+        },
+        {
           "name": "List Clientes",
           "request": {
             "method": "GET",
-            "url": {
-              "raw": "http://localhost:8081/api/clientes",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8081",
-              "path": [
-                "api",
-                "clientes"
-              ]
+            "url": "http://localhost:8081/api/clientes"
+          }
+        },
+        {
+          "name": "Update Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8081/api/clientes/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Jose Lema\",\n  \"genero\": \"M\",\n  \"edad\": 31,\n  \"identificacion\": \"1712345678\",\n  \"direccion\": \"Otavalo y principal\",\n  \"telefono\": \"098254785\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"
             }
+          }
+        },
+        {
+          "name": "Delete Cliente",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8081/api/clientes/1"
           }
         }
       ]
@@ -63,28 +62,45 @@
           "name": "Create Cuenta",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "http://localhost:8082/api/cuentas",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "cuentas"
-              ]
-            },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8082/api/cuentas",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoCuenta\": \"AHORRO\",\n  \"saldoInicial\": 2000.0,\n  \"estado\": true,\n  \"clienteId\": 1\n}"
             }
+          }
+        },
+        {
+          "name": "Get Cuenta by Id",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/cuentas/1"
+          }
+        },
+        {
+          "name": "List Cuentas",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/cuentas"
+          }
+        },
+        {
+          "name": "Update Cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8082/api/cuentas/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoCuenta\": \"CORRIENTE\",\n  \"estado\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Cuenta",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8082/api/cuentas/1"
           }
         }
       ]
@@ -93,31 +109,48 @@
       "name": "Movimientos",
       "item": [
         {
-          "name": "Crear Movimiento (deposito/retiro)",
+          "name": "Create Movimiento",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "http://localhost:8082/api/movimientos",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "movimientos"
-              ]
-            },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8082/api/movimientos",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"cuentaId\": 1,\n  \"fecha\": \"2022-02-10T10:00:00\",\n  \"tipoMovimiento\": \"DEPOSITO\",\n  \"valor\": 600.0\n}"
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoMovimiento\": \"DEPOSITO\",\n  \"valor\": 600.0\n}"
             }
+          }
+        },
+        {
+          "name": "List Movimientos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/movimientos"
+          }
+        },
+        {
+          "name": "Get Movimiento by Id",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/movimientos/1"
+          }
+        },
+        {
+          "name": "Update Movimiento",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "http://localhost:8082/api/movimientos/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoMovimiento\": \"DEPOSITO\",\n  \"valor\": 500.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Movimiento",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8082/api/movimientos/1"
           }
         }
       ]
@@ -129,32 +162,7 @@
           "name": "Estado de cuenta por cliente y rango",
           "request": {
             "method": "GET",
-            "url": {
-              "raw": "http://localhost:8082/api/reportes?clienteId=1&fechaInicio=2022-02-01&fechaFin=2022-02-28",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "reportes"
-              ],
-              "query": [
-                {
-                  "key": "clienteId",
-                  "value": "1"
-                },
-                {
-                  "key": "fechaInicio",
-                  "value": "2022-02-01"
-                },
-                {
-                  "key": "fechaFin",
-                  "value": "2022-02-28"
-                }
-              ]
-            }
+            "url": "http://localhost:8082/api/reportes?clienteId=1&fechaInicio=2022-02-01&fechaFin=2022-02-28"
           }
         }
       ]
